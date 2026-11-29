@@ -1,0 +1,104 @@
+/*  
+  Classic dark theme — loaded after index.css, before modern.css.
+  Every selector targets html[theme='dark']; classic light styling lives in index.css.
+*/
+
+html[theme='dark'], 
+html[theme='dark'] body {
+  color: #ebebeb;
+  color-scheme: dark;
+  background-color: #1e1e1e;
+}
+
+html[theme='dark'] .actions input,
+html[theme='dark'] .result .frame,
+html[theme='dark'] .result .status,
+html[theme='dark'] .actions select {
+  color: #ebebeb;
+  background-color: #1e1e1e;
+}
+
+html[theme='dark'] .title .toolbar table tr td:hover {
+  background-color: rgba(255 255 255 / 10%);
+}
+
+html[theme='dark'] .result .frame:has(svg),
+html[theme='dark'] .result .frame:has(img) {
+  background-color: #414141;
+}
+
+html[theme='dark'] .source input,
+html[theme='dark'] .actions label,
+html[theme='dark'] .source .order {
+  color: #ebebeb;
+}
+
+html[theme='dark'] .run.disabled,
+html[theme='dark'] .download.disabled {
+  color: #ebebeb;
+  background-color: #4a4a4a;
+}
+
+html[theme='dark'] .actions.neutral,
+html[theme='dark'] .actions.cancelling {
+  color: #ebebeb;
+  background-color: #424242;
+}
+
+html[theme='dark'] .result .progress {
+  background-color: rgba(255 255 255 / 10%);
+}
+
+html[theme='dark'] .files .tile {
+  background-color: #2a2a2a;
+  border-color: rgb(255 255 255 / 15%);
+}
+
+html[theme='dark'] .files .tile img,
+html[theme='dark'] .files .tile canvas {
+  background-color: #1e1e1e;
+}
+
+html[theme='dark'] .files .tile .label {
+  color: #bdbdbd;
+}
+
+html[theme='dark'] .files .tile.hover {
+  background-color: rgba(131, 176, 35, 0.15);
+}
+
+html[theme='dark'] .advanced .ahead {
+  color: #ebebeb;
+}
+
+html[theme='dark'] .advanced .ahead svg {
+  fill: #ebebeb;
+}
+
+html[theme='dark'] .result .info {
+  color: #9e9e9e;
+}
+
+html[theme='dark'] .source,
+html[theme='dark'] .actions,
+html[theme='dark'] .options,
+html[theme='dark'] .actions label,
+html[theme='dark'] .result .frame svg,
+html[theme='dark'] .result .frame img {
+  border-color: rgb(255 255 255 / 15%);
+}
+
+html[theme='dark'] .sidebar,
+html[theme='dark'] .content {
+  border-color: rgb(255 255 255 / 35%);
+}
+
+html[theme='dark'] .result .frame svg,
+html[theme='dark'] .result .frame img {
+  filter: brightness(0.85);
+}
+
+html[theme='dark'] .title .name svg,
+html[theme='dark'] .title .toolbar table tr td svg {
+  fill: #ebebeb;
+}

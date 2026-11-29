@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html>
+<html look="modern">
 	<head>
 		<title>GIF Maker</title>
 		<meta http-equiv="content-language" content="en">
 		<link rel="stylesheet" type="text/css" href="index.css">
+		<link rel="stylesheet" type="text/css" href="resources/dark.css">
+		<link rel="stylesheet" type="text/css" href="resources/modern.css">
 		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 	</head>
@@ -12,36 +14,44 @@
 			<div class="content">
 				<table>
 					<tr>
-						<td class="source">
-							<svg height="22" width="22" viewBox="0 0 122.8799 122.8799">
-								<rect width="117.37268" height="13.079653" x="2.4979999" y="54.916737"/>
-							  <rect width="117.37268" height="13.079653" x="2.7702174" y="-67.724174" transform="rotate(90)"/>
-							</svg>
-							<input type="file" id="fileio" multiple accept="image/*,video/*"></input>
-							<div class="order">Step 1: Drop images all at once or a single video file</div>
+						<td class="sourcecell">
+							<div class="source">
+								<svg height="24" width="24" viewBox="0 0 122.8799 122.8799">
+									<rect width="117.37268" height="13.079653" x="2.4979999" y="54.916737"/>
+								  <rect width="117.37268" height="13.079653" x="2.7702174" y="-67.724174" transform="rotate(90)"/>
+								</svg>
+								<input type="file" id="fileio" multiple accept="image/*,video/*">
+								<div class="order">Step 1: Drop images all at once or a single video file</div>
+								<div class="files" id="files" data-active="0">
+									<div class="list"></div>
+								</div>
+							</div>
 						</td>
 					</tr>
 					<tr>
 						<td class="result">
-							<div>
+							<div class="frame">
 								<svg width="300" height="300">
 								  <rect x="0" y="0" width="100%" height="100%" fill="#FFF"/>
 								  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle">300 ✕ 300</text>
 								</svg>
 							</div>
+							<div class="status"></div>
+							<div class="info"></div>
+							<div class="progress"><div class="bar"></div></div>
 						</td>
 					</tr>
           <tr>
             <td>
               <div class="actions run" title="Generate GIF file">
-                Make GIF
+                <span class="label">Make GIF</span>
                 <div class="order">Step 2</div>
               </div>
             </td>
           </tr>
           <tr>
             <td>
-              <div class="actions download" title="Download GIF">
+              <div class="actions download disabled" title="Download GIF">
                 Download
                 <div class="order">Step 3</div>
               </div>
@@ -52,7 +62,7 @@
 			<div class="sidebar">
         <div class="title">
           <div class="name">
-            <svg width="12" height="12" viewBox="0 0 20 20">
+            <svg width="13" height="13" viewBox="0 0 20 20">
               <g transform="translate(-464.000000, -380.000000)">
                 <g transform="translate(464.000000, 380.000000)">
                   <path d="M17.4,11 C17.4,10.7 17.5,10.4 17.5,10 C17.5,9.6 17.5,9.3 17.4,9 L19.5,7.3 C19.7,7.1 19.7,6.9 19.6,6.7 L17.6,3.2 C17.5,3.1 17.3,3 17,3.1 L14.5,4.1 C14,3.7 13.4,3.4 12.8,3.1 L12.4,0.5 C12.5,0.2 12.2,0 12,0 L8,0 C7.8,0 7.5,0.2 7.5,0.4 L7.1,3.1 C6.5,3.3 6,3.7 5.4,4.1 L3,3.1 C2.7,3 2.5,3.1 2.3,3.3 L0.3,6.8 C0.2,6.9 0.3,7.2 0.5,7.4 L2.6,9 C2.6,9.3 2.5,9.6 2.5,10 C2.5,10.4 2.5,10.7 2.6,11 L0.5,12.7 C0.3,12.9 0.3,13.1 0.4,13.3 L2.4,16.8 C2.5,16.9 2.7,17 3,16.9 L5.5,15.9 C6,16.3 6.6,16.6 7.2,16.9 L7.6,19.5 C7.6,19.7 7.8,19.9 8.1,19.9 L12.1,19.9 C12.3,19.9 12.6,19.7 12.6,19.5 L13,16.9 C13.6,16.6 14.2,16.3 14.7,15.9 L17.2,16.9 C17.4,17 17.7,16.9 17.8,16.7 L19.8,13.2 C19.9,13 19.9,12.7 19.7,12.6 L17.4,11 L17.4,11 Z M10,13.5 C8.1,13.5 6.5,11.9 6.5,10 C6.5,8.1 8.1,6.5 10,6.5 C11.9,6.5 13.5,8.1 13.5,10 C13.5,11.9 11.9,13.5 10,13.5 L10,13.5 Z"/>
@@ -65,22 +75,33 @@
             <table>
               <tr>
                 <td id="reload" title="Reload UI">
-                  <svg width="13" height="13" viewBox="0 0 512 512">
+                  <svg width="14" height="14" viewBox="0 0 512 512">
                     <path d="M281.525,228.102l104.758-78.042 c12.082-12.085,12.082-24.259,0-36.342L281.525,35.674c-3.274-2.359-7.359-3.725-11.723-3.725c-10.992,0-19.803,8.536-19.803,19.083  v35.429C144.611,86.737,59.205,172.046,59.205,277.258c0,105.396,85.672,190.793,191.248,190.793 c98.03,0,178.809-73.498,189.977-168.169c0.092-0.275,0.367-3.187,0.367-4.455c0-9.992-8.181-18.169-18.261-18.169h-45.793 c-14.993,0-26.349,10.355-27.893,18.986c-8.811,46.156-49.519,80.954-98.397,80.954c-55.329,0-100.127-44.701-100.127-99.94 c0-55.064,44.523-99.667,99.674-99.941v35.437c0,10.541,8.811,19.076,19.803,19.076C274.166,231.83,278.251,230.471,281.525,228.102 z"/>
                   </svg>
                 </td>
+								<td id="look" title="Classic | Modern mode">
+									<svg width="13" height="13" viewBox="0 0 24 24">
+										<path d="m 0.85144158,21.615878 c -0.46858967,-0.468592 -0.46858914,-1.093381 1.16e-6,-1.561971 L 7.0993209,13.806028 4.7563664,11.463073 7.8803054,8.3391345 15.690153,16.148983 12.566214,19.272921 10.22326,16.929967 3.9753831,23.177843 c -0.3904999,0.390492 -1.1714787,0.390494 -1.5619701,1e-6 z M 8.6612903,7.5581499 14.128185,0.52928689 23.5,9.9011033 16.471138,15.367997 Z"/>
+									</svg>
+								</td>
+								<td id="reset" title="Reset settings to their defaults">
+									<svg width="14" height="14" viewBox="0 0 48 48">
+										<path d="M 9.8212753,13.365952 H 34.12766 V 20.455317 L 44.25532,10.327657 34.12766,0.199997 V 7.2893585 H 3.744681 V 22.987232 H 9.8212753 Z"/>
+										<path d="M 38.178723,34.634044 13.872338,34.634037 13.872339,27.544678 3.744681,37.672337 13.872339,47.8 13.87234,40.710639 44.255317,40.710637 44.255318,25.012763 38.178724,25.012764 Z"/>
+									</svg>
+								</td>
 								<td id="theme" title="Dark | Light mode">
-									<svg width="11" height="11" viewBox="0 0 122.8799 122.8799">
+									<svg width="13" height="13" viewBox="0 0 122.8799 122.8799">
 										<path d="M 63.550085,1.4875858 A 60.101027,60.101027 0 0 0 3.45,61.587666 60.101027,60.101027 0 0 0 63.550085,121.6899 60.101027,60.101027 0 0 0 119.56373,83.196612 50.463617,50.463617 0 0 1 102.0998,86.352622 50.463617,50.463617 0 0 1 51.637166,35.887862 50.463617,50.463617 0 0 1 65.189815,1.5691534 60.101027,60.101027 0 0 0 63.550085,1.4875858 Z"/>
-									</svg>						
+									</svg>
 								</td>
                 <td id="support" title="Open support page">
-                  <svg width="12" height="12" viewBox="0 0 1792 1792">
+                  <svg width="13" height="13" viewBox="0 0 1792 1792">
                     <path d="M1088 1256v240q0 16-12 28t-28 12h-240q-16 0-28-12t-12-28v-240q0-16 12-28t28-12h240q16 0 28 12t12 28zm316-600q0 54-15.5 101t-35 76.5-55 59.5-57.5 43.5-61 35.5q-41 23-68.5 65t-27.5 67q0 17-12 32.5t-28 15.5h-240q-15 0-25.5-18.5t-10.5-37.5v-45q0-83 65-156.5t143-108.5q59-27 84-56t25-76q0-42-46.5-74t-107.5-32q-65 0-108 29-35 25-107 115-13 16-31 16-12 0-25-8l-164-125q-13-10-15.5-25t5.5-28q160-266 464-266 80 0 161 31t146 83 106 127.5 41 158.5z"/>
                   </svg>
                 </td>
                 <td id="donation" title="Make a donation">
-                  <svg width="12" height="12" viewBox="-0.709 -11.555 141.732 141.732">
+                  <svg width="13" height="13" viewBox="-0.709 -11.555 141.732 141.732">
                     <path d="M140.314,37.654C140.314,16.858,123.402,0,102.537,0c-13.744,0-25.77,7.317-32.379,18.255C63.549,7.317,51.521,0,37.777,0 C16.912,0,0,16.858,0,37.654c0,10.821,4.588,20.57,11.922,27.438h-0.01l54.084,51.584c0.992,1.188,2.48,1.945,4.148,1.945 c1.545,0,2.936-0.653,3.92-1.696l54.346-51.833h-0.016C135.729,58.225,140.314,48.476,140.314,37.654"/>
                   </svg>
                 </td>
@@ -104,59 +125,109 @@
 						</select>
 					</div>
 					<div class="actions">
+						<label for="GIFSize">Size</label>
+						<select name="GIFSize" id="GIFSize">
+							<option value="custom">Custom</option>
+							<option value="200">200 px</option>
+							<option value="300" selected>300 px</option>
+							<option value="480">480 px</option>
+							<option value="600">600 px</option>
+							<option value="720">720 px</option>
+						</select>
+					</div>
+					<div class="actions">
+						<label for="aspectLock">Lock Aspect</label>
+						<input type="checkbox" name="aspectLock" id="aspectLock">
+					</div>
+					<div class="actions">
+						<label for="fit">Fit</label>
+						<select name="fit" id="fit">
+							<option value="cover">Cover (crop)</option>
+							<option value="contain">Contain (letterbox)</option>
+							<option value="stretch">Stretch</option>
+						</select>
+					</div>
+					<div class="actions neutral" id="fitSource" title="Fit the output to the source's real aspect ratio (keeps the current width)">
+						Fit to Source
+					</div>
+					<div class="actions">
 						<label for="gifWidth">Width (px)</label>
-						<input name="gifWidth" id="gifWidth" value="300" type="number"></input>
+						<input name="gifWidth" id="gifWidth" value="300" type="number" min="16" max="1024">
 					</div>
 					<div class="actions">
 						<label for="gifHeight">Height (px)</label>
-						<input name="gifHeight" id="gifHeight" value="300" type="number"></input>
+						<input name="gifHeight" id="gifHeight" value="300" type="number" min="16" max="1024">
 					</div>
 					<div class="actions">
-						<label for="filter">Filter</label>
-						<input name="filter" id="filter" type="text"></input>
+						<label for="offset">Start (secs)</label>
+						<input name="offset" id="offset" value="0" step="0.1" type="number" min="0" max="3600" title="Video only: time of the first captured frame">
 					</div>
 					<div class="actions">
 						<label for="interval">Interval (secs)</label>
-						<input name="interval" id="interval" value="0.3" step="0.1" type="number"></input>
+						<input name="interval" id="interval" value="0.3" step="0.1" type="number" min="0.02" max="5">
 					</div>
 					<div class="actions">
 						<label for="numFrames">Number of Frames</label>
-						<input name="numFrames" id="numFrames" value="10" type="number"></input>
+						<input name="numFrames" id="numFrames" value="10" type="number" min="1" max="60">
+					</div>
+					<div class="advanced" id="advanced" data-open="0">
+						<div class="ahead" id="advancedHead" title="Show or hide advanced options">
+							<svg width="10" height="10" viewBox="0 0 10 10">
+								<path d="M2 1 L8 5 L2 9 Z"/>
+							</svg>
+							Advanced
+						</div>
+						<div class="abody" id="advancedBody">
+							<div class="actions">
+								<label for="filter">Filter</label>
+								<input name="filter" id="filter" type="text">
+							</div>
+							<div class="actions">
+								<label for="filterPreset">Filter Preset</label>
+								<select name="filterPreset" id="filterPreset">
+									<option value="none" selected>None</option>
+									<option value="grayscale">Grayscale</option>
+									<option value="sepia">Sepia</option>
+									<option value="invert">Invert</option>
+									<option value="vivid">Vivid</option>
+									<option value="warm">Warm</option>
+									<option value="custom">Custom</option>
+								</select>
+							</div>
+							<div class="actions">
+								<label for="frameDuration">Frame Duration</label>
+								<input name="frameDuration" id="frameDuration" value="1" step="1" type="number" min="1" max="100">
+							</div>
+							<div class="actions">
+								<label for="sampleInterval">Sample Interval</label>
+								<input name="sampleInterval" id="sampleInterval" value="10" type="number" min="1" max="30">
+							</div>
+							<div class="actions">
+								<label for="numWorkers">Num Workers</label>
+								<input name="numWorkers" id="numWorkers" value="2" type="number" min="1" max="8">
+							</div>
+						</div>
 					</div>
 					<div class="actions">
-						<label for="frameDuration">Frame Duration</label>
-						<input name="frameDuration" id="frameDuration" value="1" step="1" type="number"></input>
+						<label for="gifText">GIF Text</label>
+						<input name="gifText" id="gifText" placeholder="Add text here...">
 					</div>
-					<div class="actions">
-						<label for="sampleInterval">Sample Interval</label>
-						<input name="sampleInterval" id="sampleInterval" value="10" type="number"></input>
+					<div class="actions textopts">
+						<label for="textAlign">GIF Text Align</label>
+						<select name="textAlign" id="textAlign">
+							<option value="center">center</option>
+							<option value="left">left</option>
+							<option value="right">right</option>
+						</select>
 					</div>
-					<div class="actions">
-						<label for="numWorkers">Num Workers</label>
-						<input name="numWorkers" id="numWorkers" value="2" min="1" type="number"></input>
+					<div class="actions textopts">
+						<label for="textBaseline">GIF Text Baseline</label>
+						<select name="textBaseline" id="textBaseline">
+							<option value="bottom">bottom</option>
+							<option value="center">center</option>
+							<option value="top">top</option>
+						</select>
 					</div>
-          <div class="inactive">
-            <div class="actions">
-              <label for="gifText">GIF Text</label>
-              <input name="gifText" id="gifText" placeholder="Add text here..."></input>
-            </div>
-            <div class="actions">
-              <label for="textAlign">GIF Text Align</label>
-              <select name="textAlign" id="textAlign">
-                <option value="center">center</option>
-                <option value="left">left</option>
-                <option value="right">right</option>
-              </select>
-            </div>
-            <div class="actions">
-              <label for="textBaseline">GIF Text Baseline</label>
-              <select name="textBaseline" id="textBaseline">
-                <option value="bottom">bottom</option>
-                <option value="center">center</option>
-                <option value="top">top</option>
-              </select>
-            </div>
-          </div>
 					<div class="actions">
 						<label for="fontWeight">Template Font Weight</label>
 						<select name="fontWeight" id="fontWeight">
@@ -166,7 +237,7 @@
 					</div>
 					<div class="actions">
 						<label for="fontSize">Template Font Size (px)</label>
-						<input name="fontSize" id="fontSize" value="14" type="number"></input>
+						<input name="fontSize" id="fontSize" value="14" type="number" min="6" max="200">
 					</div>
 					<div class="actions">
 						<label for="fontFamily">Template Font Family</label>
@@ -181,12 +252,16 @@
 					</div>
 					<div class="actions">
 						<label for="fontColor">Template Font Color</label>
-						<input type="color" name="fontColor" id="fontColor" value="#555555"></input>
+						<input type="color" name="fontColor" id="fontColor" value="#555555">
 					</div>
 				</div>
 			</div>
 		</div>
 	</body>
+	<!-- -->
   <script type="text/javascript" src="vendor/gifshot.js"></script>
+  <script type="text/javascript" src="resources/encode.js"></script>
+  <script type="text/javascript" src="resources/files.js"></script>
+  <script type="text/javascript" src="resources/ui.js"></script>
   <script type="text/javascript" src="index.js"></script>
 </html>

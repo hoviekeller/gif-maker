@@ -33,8 +33,9 @@ a {
   text-align: center;
   vertical-align: top;
   display: inline-block;
+  box-sizing: border-box;
   height: calc(100vh - 12px);
-  max-width: calc(50% - 6px);
+  max-width: calc(50% - 5px);
 }
 
 .sidebar,
@@ -42,13 +43,23 @@ a {
   border: solid 1px rgba(0, 0, 0, 0.25);
 }
 
+.content {
+  overflow-y: auto;
+}
+
+.sidebar {
+  display: inline-flex;
+  flex-direction: column;
+}
+
 .options {
   border: 0;
   margin: 0;
   padding: 0;
   width: 100%;
+  min-height: 0;
+  flex: 1 1 auto;
   overflow-y: auto;
-  max-height: calc(100vh - 43px);
   border-top: solid 1px rgba(0, 0, 0, 0.05);
 }
 
@@ -73,6 +84,8 @@ a {
 .title .name svg {
   margin: 0;
   fill: #555;
+  margin-top: -2px;
+  margin-right: 5px;
   pointer-events: none;
   vertical-align: middle;
 }
@@ -98,12 +111,134 @@ a {
 
 .title .toolbar table tr td svg {
   fill: #555;
+  margin-top: -2px;
   pointer-events: none;
   vertical-align: middle;
 }
 
 .inactive {
   display: none;
+}
+
+.files {
+  inset: 6px;
+  display: none;
+  overflow-y: auto;
+  flex-flow: column;
+  position: absolute;
+}
+
+.files[data-active='1'] {
+  display: flex;
+}
+
+.files .list {
+  gap: 6px;
+  padding: 6px;
+  display: flex;
+  margin: auto 0;
+  flex-flow: row wrap;
+  justify-content: center;
+}
+
+.files .tile {
+  width: 96px;
+  padding: 4px;
+  cursor: grab;
+  position: relative;
+  border-radius: 3px;
+  background-color: #fff;
+  border: solid 1px rgba(0, 0, 0, 0.12);
+}
+
+.files .tile.video {
+  cursor: default;
+}
+
+.files .tile.drag {
+  border-color: #83b023;
+}
+
+.files .tile.hover {
+  border-color: #83b023;
+  background-color: rgba(131, 176, 35, 0.1);
+}
+
+.files .tile img,
+.files .tile canvas {
+  width: 86px;
+  height: 64px;
+  display: block;
+  object-fit: cover;
+  border-radius: 2px;
+  background-color: #eee;
+}
+
+.files .tile .label {
+  font-size: 10px;
+  line-height: 16px;
+  overflow: hidden;
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.files .tile .remove {
+  top: -1px;
+  right: -1px;
+  width: 18px;
+  color: #fff;
+  height: 18px;
+  display: none;
+  cursor: pointer;
+  font-size: 11px;
+  line-height: 18px;
+  position: absolute;
+  text-align: center;
+  border-radius: 0 3px 0 3px;
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+.files .tile:hover .remove {
+  display: block;
+}
+
+.advanced .ahead {
+  color: #333;
+  height: 36px;
+  display: flex;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  user-select: none;
+  align-items: center;
+  font-family: monospace;
+}
+
+.advanced .ahead svg {
+  fill: #555;
+  margin: 0 6px 0 10px;
+  transition: 300ms ease transform;
+}
+
+.advanced[data-open='1'] .ahead svg {
+  transform: rotate(90deg);
+}
+
+.advanced .abody {
+  display: none;
+}
+
+.advanced[data-open='1'] .abody {
+  display: block;
+}
+
+.actions.textopts {
+  display: none;
+}
+
+.actions.textopts.on {
+  display: flex;
 }
 
 .content table tr td:has(.actions) {
@@ -117,6 +252,7 @@ a {
   height: 42px;
   display: flex;
   margin: 5px auto;
+  user-select: none;
   align-items: center;
   justify-content: center;
   border-top: solid 1px rgba(0, 0, 0, 0.05);
@@ -168,6 +304,7 @@ a {
 
 .run, .download {
   border: 0;
+  width: 100%;
   color: #fff;
   height: 42px;
   margin: auto;
@@ -181,7 +318,6 @@ a {
   align-items: center;
   font-family: monospace;
   justify-content: center;
-  width: calc(100% - 10px);
   background-color: #88b32c;
 }
 
@@ -192,13 +328,16 @@ a {
   height: 100%;
   margin: 0 auto;
   table-layout: fixed;
-  border-spacing: 0 5px;
+  border-spacing: 5px;
 }
 
 .source {
   margin: auto;
   height: 135px;
   position: relative;
+}
+
+.sourcecell {
   border-bottom: solid 1px rgba(0, 0, 0, 0.05);
 }
 
@@ -225,7 +364,12 @@ a {
   box-sizing: border-box;
 }
 
-.result div {
+.result {
+  position: relative;
+  height: 100%;
+}
+
+.result .frame {
   border: 0;
   padding: 0;
   width: 100%;
@@ -241,17 +385,100 @@ a {
   font-family: monospace;
   box-sizing: border-box;
   justify-content: center;
-  height: calc(100vh - 282px);
-  max-height: 500px !important;
+  height: 100%;
 }
 
-.result div:has(svg),
-.result div:has(img) {
+.result .status {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  color: #333;
+  height: 42px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 42px;
+  text-align: center;
+  position: absolute;
+  font-family: monospace;
+}
+
+.result .status:empty {
+  display: none;
+}
+
+.result .info {
+  left: 0;
+  right: 0;
+  bottom: 28px;
+  color: #757575;
+  font-size: 11px;
+  line-height: 18px;
+  position: absolute;
+  text-align: center;
+  font-family: monospace;
+}
+
+.result .info:empty {
+  display: none;
+}
+
+.result .progress {
+  bottom: 0;
+  left: 10px;
+  right: 10px;
+  height: 3px;
+  display: none;
+  position: absolute;
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.result .progress.active {
+  display: block;
+}
+
+.result .progress .bar {
+  width: 0%;
+  height: 100%;
+  background-color: #83b023;
+  transition: 150ms ease width;
+}
+
+.actions.neutral,
+.actions.cancelling {
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  background-color: #757575;
+  transition: 150ms ease background-color;
+}
+
+.actions.neutral:hover,
+.actions.cancelling:hover {
+  background-color: #616161;
+}
+
+.actions input[type='checkbox'] {
+  width: auto;
+  margin: 10px;
+}
+
+.disabled {
+  pointer-events: none;
+}
+
+.run.disabled,
+.download.disabled {
+  color: #fff;
+  background-color: #9e9e9e;
+}
+
+.result .frame:has(svg),
+.result .frame:has(img) {
   background-color: #c1c1c1;
 }
 
-.result div svg,
-.result div img {
+.result .frame svg,
+.result .frame img {
   margin: auto;
   max-width: 400px;
   max-height: 400px;
@@ -277,6 +504,16 @@ a {
 .source .order {
   color: #333;
   bottom: 7px;
+}
+
+.source:has(.files[data-active='1']) svg,
+.source:has(.files[data-active='1']) .order {
+  display: none;
+}
+
+.source:has(.files[data-active='1']) input {
+  font-size: 0;
+  color: transparent;
 }
 
 @media (max-width: 830px) {
@@ -311,57 +548,4 @@ html[context="webapp"] .title .toolbar #reload,
 html[context="webapp"] .title .toolbar #support,
 html[context="webapp"] .title .toolbar #donation {
   display: none;
-}
-
-html[theme='dark'], 
-html[theme='dark'] body {
-  color: #ebebeb;
-  color-scheme: dark;
-  background-color: #1e1e1e;
-}
-
-html[theme='dark'] .result div,
-html[theme='dark'] .actions input,
-html[theme='dark'] .actions select {
-  color: #ebebeb;
-  background-color: #1e1e1e;
-}
-
-html[theme='dark'] .title .toolbar table tr td:hover {
-  background-color: rgba(255 255 255 / 10%);
-}
-
-html[theme='dark'] .result div:has(svg),
-html[theme='dark'] .result div:has(img) {
-  background-color: #414141;
-}
-
-html[theme='dark'] .source input,
-html[theme='dark'] .actions label,
-html[theme='dark'] .source .order {
-  color: #ebebeb;
-}
-
-html[theme='dark'] .source,
-html[theme='dark'] .actions,
-html[theme='dark'] .options,
-html[theme='dark'] .actions label,
-html[theme='dark'] .result div svg,
-html[theme='dark'] .result div img {
-  border-color: rgb(255 255 255 / 15%);
-}
-
-html[theme='dark'] .sidebar,
-html[theme='dark'] .content {
-  border-color: rgb(255 255 255 / 35%);
-}
-
-html[theme='dark'] .result div svg,
-html[theme='dark'] .result div img {
-  filter: brightness(0.85);
-}
-
-html[theme='dark'] .title .name svg,
-html[theme='dark'] .title .toolbar table tr td svg {
-  fill: #ebebeb;
 }

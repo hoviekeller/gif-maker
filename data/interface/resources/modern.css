@@ -1,0 +1,396 @@
+/*  
+  Modern skin — every rule is scoped to html[look='modern'].
+  Loaded last: modern-dark rules in here win over resources/dark.css.
+  Classic look (index.css + resources/dark.css) stays the untouched base.
+  Accent #83b023 is derived from the addon icon; toolbar icons stay neutral gray.
+*/
+
+/*  
+  base + typography
+*/
+
+html[look='modern'] body {
+  color: #1c1b18;
+  background-color: #f9faf7;
+  font-family: system-ui, sans-serif;
+}
+
+html[look='modern'] td,
+html[look='modern'] div,
+html[look='modern'] input,
+html[look='modern'] label,
+html[look='modern'] table,
+html[look='modern'] select {
+  font-family: system-ui, sans-serif;
+}
+
+/*  
+  cards
+*/
+
+html[look='modern'] .content,
+html[look='modern'] .sidebar {
+  border-radius: 3px;
+  border-color: rgba(0, 0, 0, 0.10);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/*  
+  fields — filled rows with a focus ring
+*/
+
+html[look='modern'] .actions {
+  border: 0;
+  margin: 5px;
+  border-radius: 3px;
+  width: calc(100% - 10px);
+  background-color: #f2f3ee;
+}
+
+html[look='modern'] .actions:focus-within {
+  box-shadow: inset 0 0 0 1px #83b023;
+}
+
+html[look='modern'] .actions label {
+  border: 0;
+  color: #5d5d58;
+  border-right: solid 1px rgba(0, 0, 0, 0.08);
+}
+
+html[look='modern'] .actions input,
+html[look='modern'] .actions select {
+  border: 0;
+  color: #1c1b18;
+  background-color: rgba(0, 0, 0, 0);
+}
+
+/*  
+  selects — quiet chevron instead of the native arrow
+*/
+
+html[look='modern'] .actions select {
+  appearance: none;
+  padding-right: 22px;
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='6'%3E%3Cpath d='M0 0 L4 6 L8 0' fill='none' stroke='%235d5d58' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+
+/*  
+  number inputs — spinners hidden for a clean look
+*/
+
+html[look='modern'] .actions input[type='number'] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+html[look='modern'] .actions input[type='number']::-webkit-inner-spin-button,
+html[look='modern'] .actions input[type='number']::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+/*  
+  buttons
+*/
+
+html[look='modern'] .run,
+html[look='modern'] .download {
+  margin: 0;
+  width: 100%;
+  border-radius: 3px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  transition: 150ms ease background-color;
+}
+
+html[look='modern'] .run {
+  background-color: #83b023;
+}
+
+html[look='modern'] .run:hover {
+  background-color: #6f961d;
+}
+
+html[look='modern'] .download {
+  color: #4e6d12;
+  background-color: rgba(131, 176, 35, 0.15);
+}
+
+html[look='modern'] .download .order {
+  color: #4e6d12;
+}
+
+html[look='modern'] .download:hover {
+  background-color: rgba(131, 176, 35, 0.25);
+}
+
+html[look='modern'] .run.disabled,
+html[look='modern'] .download.disabled {
+  color: #8b9084;
+  box-shadow: none;
+  background-color: #d8dcd0;
+}
+
+html[look='modern'] .actions.neutral,
+html[look='modern'] .actions.cancelling {
+  border-radius: 3px;
+  color: #fff;
+  cursor: pointer;
+  background-color: #757575;
+  transition: 150ms ease background-color;
+}
+
+html[look='modern'] .actions.neutral:hover,
+html[look='modern'] .actions.cancelling:hover {
+  background-color: #616161;
+}
+
+html[look='modern'] .result .progress {
+  border-radius: 2px;
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+html[look='modern'] .result .progress .bar {
+  border-radius: 2px;
+}
+
+html[look='modern'] .files .tile {
+  border-radius: 3px;
+  background-color: #fff;
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.12s;
+}
+
+html[look='modern'] .files .tile:hover {
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.14);
+}
+
+html[look='modern'] .files .tile.hover {
+  background-color: rgba(131, 176, 35, 0.08);
+}
+
+html[look='modern'] .files .tile img,
+html[look='modern'] .files .tile canvas {
+  border-radius: 2px;
+}
+
+html[look='modern'] .files .tile .label {
+  font-family: system-ui, sans-serif;
+}
+
+html[look='modern'] .files .tile .remove {
+  border-radius: 0 3px 0 3px;
+}
+
+html[look='modern'] .advanced .ahead {
+  color: #5d5d58;
+  font-family: system-ui, sans-serif;
+}
+
+html[look='modern'] .advanced .ahead svg {
+  fill: #5d5d58;
+}
+
+html[look='modern'] .result .info {
+  color: #5d5d58;
+  font-family: system-ui, sans-serif;
+}
+
+/*  
+  source — real drop zone
+*/
+
+html[look='modern'] .source {
+  border: 0;
+}
+
+html[look='modern'] .source input {
+  font-size: 0;
+  border-radius: 3px;
+  color: transparent;
+}
+
+html[look='modern'] .source input::file-selector-button {
+  display: none;
+}
+
+html[look='modern'] .source::after {
+  inset: 2px;
+  content: '';
+  position: absolute;
+  border-radius: 3px;
+  pointer-events: none;
+  height: calc(100% - 10px);
+  border: 1px dashed rgba(0, 0, 0, 0.15);
+}
+
+html[look='modern'] .source .order {
+  left: 15px;
+  bottom: 15px;
+  color: #5d5d58;
+  font-family: system-ui, sans-serif;
+}
+
+/*  
+  result — frame + status
+*/
+
+html[look='modern'] .result .frame {
+  border-radius: 3px;
+  background-color: #f2f3ee;
+  font-family: system-ui, sans-serif;
+}
+
+html[look='modern'] .result .frame:has(svg),
+html[look='modern'] .result .frame:has(img) {
+  background-color: #e4e7dc;
+}
+
+html[look='modern'] .result .frame svg,
+html[look='modern'] .result .frame img {
+  border-radius: 3px;
+  border: solid 1px rgba(0, 0, 0, 0.15);
+}
+
+html[look='modern'] .result .status {
+  color: #5d5d58;
+  font-family: system-ui, sans-serif;
+}
+
+/*  
+  options scrollbar
+*/
+
+html[look='modern'] .options::-webkit-scrollbar {
+  width: 8px;
+}
+
+html[look='modern'] .options::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background-color: rgba(0, 0, 0, 0.18);
+}
+
+html[look='modern'] .options::-webkit-scrollbar-track {
+  background-color: rgba(0, 0, 0, 0);
+}
+
+/*  
+  modern dark
+*/
+
+html[look='modern'][theme='dark'] body {
+  color: #e7e9e2;
+  background-color: #161813;
+}
+
+html[look='modern'][theme='dark'] .content,
+html[look='modern'][theme='dark'] .sidebar {
+  border-color: rgb(255 255 255 / 14%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+html[look='modern'][theme='dark'] .actions {
+  background-color: #26281f;
+}
+
+html[look='modern'][theme='dark'] .actions label {
+  color: #a0a49a;
+  border-right-color: rgb(255 255 255 / 10%);
+}
+
+html[look='modern'][theme='dark'] .actions input,
+html[look='modern'][theme='dark'] .actions select {
+  color: #e7e9e2;
+}
+
+html[look='modern'][theme='dark'] .actions select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='6'%3E%3Cpath d='M0 0 L4 6 L8 0' fill='none' stroke='%23a0a49a' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+
+html[look='modern'][theme='dark'] .download {
+  color: #a8cf59;
+  background-color: rgba(131, 176, 35, 0.2);
+}
+
+html[look='modern'][theme='dark'] .download .order {
+  color: #a8cf59;
+}
+
+html[look='modern'][theme='dark'] .run.disabled,
+html[look='modern'][theme='dark'] .download.disabled {
+  color: #6e7166;
+  box-shadow: none;
+  background-color: #3a3d33;
+}
+
+html[look='modern'][theme='dark'] .actions.neutral,
+html[look='modern'][theme='dark'] .actions.cancelling {
+  color: #e7e9e2;
+  background-color: #424242;
+}
+
+html[look='modern'][theme='dark'] .result .progress {
+  background-color: rgba(255 255 255 / 10%);
+}
+
+html[look='modern'][theme='dark'] .source input {
+  background-color: #26281f;
+}
+
+html[look='modern'][theme='dark'] .source::after {
+  border-color: rgb(255 255 255 / 18%);
+}
+
+html[look='modern'][theme='dark'] .source .order {
+  color: #a0a49a;
+}
+
+html[look='modern'][theme='dark'] .result .frame {
+  background-color: #26281f;
+}
+
+html[look='modern'][theme='dark'] .result .frame:has(svg),
+html[look='modern'][theme='dark'] .result .frame:has(img) {
+  background-color: #2e3126;
+}
+
+html[look='modern'][theme='dark'] .result .frame svg,
+html[look='modern'][theme='dark'] .result .frame img {
+  border-color: rgb(255 255 255 / 15%);
+}
+
+html[look='modern'][theme='dark'] .result .status {
+  color: #a0a49a;
+}
+
+html[look='modern'][theme='dark'] .options::-webkit-scrollbar-thumb {
+  background-color: rgb(255 255 255 / 20%);
+}
+
+html[look='modern'][theme='dark'] .files .tile {
+  background-color: #26281f;
+  border-color: rgb(255 255 255 / 12%);
+}
+
+html[look='modern'][theme='dark'] .files .tile img,
+html[look='modern'][theme='dark'] .files .tile canvas {
+  background-color: #1e2018;
+}
+
+html[look='modern'][theme='dark'] .files .tile.hover {
+  background-color: rgba(131, 176, 35, 0.15);
+}
+
+html[look='modern'][theme='dark'] .advanced .ahead {
+  color: #a0a49a;
+}
+
+html[look='modern'][theme='dark'] .advanced .ahead svg {
+  fill: #a0a49a;
+}
+
+html[look='modern'][theme='dark'] .result .info {
+  color: #a0a49a;
+}
